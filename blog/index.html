@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>isma_blog</title>
+    <meta
+      name="description"
+      content="A minimal timeline of research papers with the newest on top."
+    />
+    <!--
+      HOW TO EDIT THIS SITE
+      - Change the site title above if you want a different tab label.
+      - Styling lives in styles.css (colors, spacing, fonts via CSS variables).
+      - The papers are defined in app.js inside the `posts` array.
+        Add, remove, or reorder items there; the UI auto-sorts newest first.
+      - You can host this as a website via GitHub Pages; see README.
+    -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="site-title">isma_blog</h1>
+        <p class="site-subtitle">
+          Welcome to my research paper blog! My name is Ismael- a current junior
+          at Stanford who is an aspiring AI researcher. Papers I will blog about
+          will generally fall into applied deep rl.
+        </p>
+      </div>
+    </header>
+
+    <!-- Minimal RL loop figure, placed unobtrusively on the side -->
+    <aside class="rl-figure" aria-label="Reinforcement learning loop diagram">
+      <svg
+        width="220"
+        height="150"
+        viewBox="0 0 220 150"
+        role="img"
+        aria-labelledby="rl-title rl-desc"
+      >
+        <title id="rl-title">Reinforcement learning loop</title>
+        <desc id="rl-desc">
+          Agent interacts with Environment via actions and receives state and
+          reward.
+        </desc>
+        <defs>
+          <marker
+            id="arrow"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M0 0 L10 5 L0 10 z" fill="#111" />
+          </marker>
+        </defs>
+        <!-- Agent box -->
+        <rect
+          x="10"
+          y="30"
+          width="80"
+          height="40"
+          rx="4"
+          ry="4"
+          fill="none"
+          stroke="#111"
+        />
+        <text x="50" y="54" text-anchor="middle" font-size="12">Agent</text>
+
+        <!-- Environment box -->
+        <rect
+          x="130"
+          y="30"
+          width="80"
+          height="40"
+          rx="4"
+          ry="4"
+          fill="none"
+          stroke="#111"
+        />
+        <text x="170" y="54" text-anchor="middle" font-size="12">
+          Environment
+        </text>
+
+        <!-- Action arrow: Agent -> Environment -->
+        <line
+          x1="90"
+          y1="50"
+          x2="130"
+          y2="50"
+          stroke="#111"
+          marker-end="url(#arrow)"
+        />
+        <text x="110" y="40" text-anchor="middle" font-size="10">
+          action a
+          <tspan baseline-shift="sub" font-size="8">t</tspan>
+        </text>
+
+        <!-- State/Reward arrow: Environment -> Agent -->
+        <line
+          x1="130"
+          y1="70"
+          x2="90"
+          y2="70"
+          stroke="#111"
+          marker-end="url(#arrow)"
+        />
+        <text x="110" y="82" text-anchor="middle" font-size="10">
+          s
+          <tspan baseline-shift="sub" font-size="8">t+1</tspan>
+          , r
+          <tspan baseline-shift="sub" font-size="8">t+1</tspan>
+        </text>
+
+        <!-- Value update circle -->
+        <circle cx="50" cy="110" r="14" fill="none" stroke="#111" />
+        <text x="50" y="114" text-anchor="middle" font-size="10">V</text>
+        <line
+          x1="50"
+          y1="96"
+          x2="50"
+          y2="74"
+          stroke="#111"
+          marker-end="url(#arrow)"
+        />
+      </svg>
+    </aside>
+
+    <main class="container">
+      <section aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading" class="visually-hidden">Research timeline</h2>
+
+        <!--
+          The UL below is populated by app.js at load time based on `posts`.
+          If JavaScript is disabled, the <noscript> block provides guidance.
+        -->
+        <ul id="timeline" class="timeline" aria-live="polite"></ul>
+
+        <noscript>
+          <p>
+            JavaScript is required to render the timeline. Edit
+            <code>blog/app.js</code>
+            and open this page with JavaScript enabled.
+          </p>
+        </noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <small
+          >Plain HTML/CSS/JS. Edit <code>blog/app.js</code> to add
+          papers.</small
+        >
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

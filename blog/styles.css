@@ -1,0 +1,167 @@
+/*
+  Minimal, readable styling for the research timeline.
+  - Customize colors, spacing, and fonts via the CSS variables below.
+  - Keep the layout simple and focused on content.
+*/
+
+:root {
+  --bg: #fffdfa;
+  --fg: #1c1c1c;
+  --muted: #6b6b6b;
+  --line: #cfcfcf;
+  --accent: #000;
+  --radius: 10px;
+  --container: 840px; /* max content width */
+  --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+    Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  padding: 0;
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+.container {
+  margin: 0;
+  padding: 0 12px;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.site-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 12px 0 6px 0;
+}
+
+.site-subtitle {
+  color: var(--muted);
+  margin: 0 0 12px 0;
+}
+
+.site-nav {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.site-nav a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+}
+
+.site-nav a.active,
+.site-nav a:hover {
+  border-color: var(--accent);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding: 16px 0;
+  color: var(--muted);
+}
+
+/* Side RL figure: fixed on large screens, hidden on small */
+.rl-figure {
+  position: fixed;
+  right: 16px;
+  top: 96px;
+  opacity: 0.8;
+}
+
+@media (max-width: 900px) {
+  .rl-figure {
+    display: none;
+  }
+}
+
+/* Timeline layout: connected vertical line with simple round markers */
+.timeline {
+  list-style: none;
+  padding-left: 18px;
+  margin: 20px 0 0 0;
+  position: relative;
+  border-left: 1px solid var(--line);
+}
+
+.timeline::before {
+  content: none;
+}
+
+.entry {
+  position: relative;
+  margin: 14px 0;
+  padding-left: 10px;
+}
+
+.entry::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 0.6em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.entry:last-child {
+  border-bottom: none;
+}
+
+.bullet {
+  display: none;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.title a:hover {
+  text-decoration: underline;
+}
+
+.summary {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.date {
+  color: var(--muted);
+  margin-left: 6px;
+  display: inline;
+}
+
+/* Small screens: stack date below title */
+@media (max-width: 640px) {
+}
+
+/* Accessibility helper - hidden heading for screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+}

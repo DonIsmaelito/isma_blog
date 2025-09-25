@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paper Template</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      /* Keep the template ultra-minimal and readable */
+      .paper {
+        margin: 16px 12px;
+        padding: 0;
+      }
+      .meta pre {
+        background: #f7f7f7;
+        padding: 12px;
+        overflow: auto;
+      }
+      .back {
+        margin: 12px 0 0 0;
+        display: inline-block;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 6px 8px;
+        text-align: left;
+      }
+      th {
+        background: #f2f2f2;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="paper">
+      <a class="back" href="../index.html">← back</a>
+      <h1 id="paper-title">Paper Title</h1>
+
+      <div class="meta">
+        <pre>
+---
+title: Example Title
+venue: Example Venue
+year: 2025
+pdf: https://example.com/paper.pdf
+code: https://github.com/example/repo
+authors: Alice, Bob, Carol
+tags: [rl, policy-gradient, offline-rl]
+reading-time: 2h
+---</pre
+        >
+      </div>
+
+      <h2>1) Problem &amp; Claims</h2>
+      <ul>
+        <li>Problem statement:</li>
+        <li>Claims (verifiable):</li>
+        <li>Evidence required to believe the claims:</li>
+      </ul>
+
+      <h2>2) Formal Setup</h2>
+      <ul>
+        <li>States/Actions/Rewards/Horizon:</li>
+        <li>Observability / partial info:</li>
+        <li>Data collection policy / distribution shift:</li>
+        <li>
+          Optimization constraints (batch size, replay, KL, trust region, etc.):
+        </li>
+      </ul>
+
+      <h2>3) Method—Derive &amp; Explain</h2>
+      <ul>
+        <li>Core objective(s) with symbols:</li>
+        <li>Derivation sketch (key steps only):</li>
+        <li>Algorithm box (my pseudocode):</li>
+        <li>Critical hparams &amp; their roles:</li>
+        <li>Ablation hypotheses (what should happen if we remove X):</li>
+      </ul>
+
+      <h2>4) Empirics</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Env</th>
+            <th>Metric</th>
+            <th>Baselines</th>
+            <th>Reported Gain</th>
+            <th>My Prior</th>
+            <th>Do I buy it?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Recreate Figure __: my plan (data needed, steps).</li>
+        <li>Statistical sanity (n seeds, CI’s, effect sizes).</li>
+      </ul>
+
+      <h2>5) Reproduce (MVR)</h2>
+      <ul>
+        <li>Config file (copy/paste)</li>
+        <li>Seed sweep plan:</li>
+        <li>Success criterion (quantitative):</li>
+      </ul>
+
+      <h2>6) Critique &amp; Limits</h2>
+      <ul>
+        <li>Threats to validity:</li>
+        <li>Where it breaks (3 cases):</li>
+        <li>External validity (other envs/domains):</li>
+      </ul>
+
+      <h2>7) Connections &amp; Next Steps</h2>
+      <ul>
+        <li>Builds on:</li>
+        <li>Could combine with:</li>
+        <li>Concrete follow-up experiment I’ll run:</li>
+      </ul>
+
+      <h2>8) Artifacts</h2>
+      <ul>
+        <li>Link to my run logs/checkpoints:</li>
+        <li>Plot(s) I generated:</li>
+        <li>1-slide summary image:</li>
+        <li>Tweet-length takeaway:</li>
+      </ul>
+    </div>
+  </body>
+</html>
